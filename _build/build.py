@@ -1032,8 +1032,8 @@ class Builder:
             PUB.write_scaffold(self.out, self.site, len(self.products))
             open(os.path.join(self.out, "CNAME"), "w", encoding="utf-8").write(f"{s['sub']}.nhpwr.com\n")
             open(os.path.join(self.out, ".nojekyll"), "w", encoding="utf-8").write("")
-            with open(os.path.join(self.root_out, f"new-urls-{self.lang}.txt"), "w", encoding="utf-8") as f:
-                f.write("\n".join(site_url(self.site, self.lang) + u for u in self.new_urls))
+        with open(os.path.join(self.root_out, f"new-urls-{self.lang}.txt"), "w", encoding="utf-8") as f:
+            f.write("\n".join(site_url(self.site, self.lang) + u for u in self.new_urls))
 
 
 def main():
