@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yuangong.nhpwr.com/en/sitemap.xml

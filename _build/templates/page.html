@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a><span>/</span>{% for c in crumb %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</div>
+    <h1>{{ banner_title }}</h1>
+    <p class="b-sub">{{ banner_sub }}</p>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="prose">{{ body|safe }}</div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}联系与选型{% else %}Contact{% endif %}</span></div>
+      <div class="ac-b">
+        <p>{% if lang=='zh' %}{{ co.addr }}{% else %}{{ co.addr_en }}{% endif %}</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（{% if lang=='zh' %}微信同号{% else %}WeChat{% endif %}）<br>WhatsApp {{ co.whatsapp }}<br>{{ co.email }}</p>
+        <a class="btn btn-pri" href="tel:{{ co.tel }}">{% if lang=='zh' %}拨打电话{% else %}Call now{% endif %}</a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}产品线{% else %}Product lines{% endif %}</span></div>
+      <div class="ac-b aside-list">
+        {% for c in cats %}<a href="{{ base }}/products/{{ c.slug }}/"><span>{{ c.name }}</span><span>{{ c.count }}</span></a>{% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

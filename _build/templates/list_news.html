@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a><span>/</span>{% for c in crumb %}<a href="{{ c.url }}">{{ c.name }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</div>
+    <h1>{{ h1|default(banner_title) }}</h1>
+    <p class="b-sub">{{ banner_sub }}</p>
+    <div class="b-meta"><span>{% if lang=='zh' %}文章{% else %}Articles{% endif %} <b>{{ total }}</b></span><span>{% if lang=='zh' %}最近更新{% else %}Updated{% endif %} <b>{{ stat.content_date }}</b></span></div>
+  </div>
+</section>
+
+<div class="layout">
+  <main>
+    {% if layout_rows %}
+    <div class="news-list">
+      {% for n in items %}
+      <article class="news-row">
+        <time>{{ n.date }}</time>
+        <div>
+          <h3><a href="{{ base }}{{ n.url }}">{{ n.title }}</a><span class="tag">{{ n.cat_name }}</span></h3>
+          <p>{{ n.excerpt }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="grid-2">
+      {% for n in items %}
+      <article class="news-card">
+        <span class="nc-cat">{{ n.cat_name }}</span>
+        <a class="nc-title" href="{{ base }}{{ n.url }}">{{ n.title }}</a>
+        <p class="nc-exc">{{ n.excerpt }}</p>
+        <div class="nc-meta"><span>{{ n.date }}</span><span>{{ n.read }} min</span></div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if pager %}
+    <div class="pager">
+      {% if pager.prev %}<a href="{{ pager.prev }}">{% if lang=='zh' %}上一页{% else %}Prev{% endif %}</a>{% endif %}
+      {% for x in pager.pages %}{% if x.cur %}<span class="cur">{{ x.n }}</span>{% else %}<a href="{{ x.url }}">{{ x.n }}</a>{% endif %}{% endfor %}
+      {% if pager.next %}<a href="{{ pager.next }}">{% if lang=='zh' %}下一页{% else %}Next{% endif %}</a>{% endif %}
+    </div>
+    {% endif %}
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}栏目导航{% else %}Sections{% endif %}</span></div>
+      <div class="ac-b aside-list">
+        <a href="{{ base }}/news/"><span>{% if lang=='zh' %}全部内容{% else %}All articles{% endif %}</span></a>
+        {% for c in news_cats %}<a href="{{ base }}/news/{{ c.slug }}/"><span>{{ c.name }}</span><span>{{ c.count }}</span></a>{% endfor %}
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}获取选型方案{% else %}Get sizing{% endif %}</span></div>
+      <div class="ac-b">
+        <p>{% if lang=='zh' %}把链路长度、末端负载与线径发给我们，回一份含压降核算的选型表。{% else %}Send link length, end load and cable size for a sizing sheet.{% endif %}</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（{% if lang=='zh' %}微信同号{% else %}WeChat{% endif %}）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/">{% if lang=='zh' %}联系工程师{% else %}Contact engineer{% endif %}</a>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

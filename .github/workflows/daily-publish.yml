@@ -1,0 +1,74 @@
+name: Daily publish (12 articles/day)
+
+# 每天 UTC 01:10（北京时间 09:10）用仓库内 _build/ 生成器重建站点，
+# 中文站与英文站各新增 12 篇文章（NH_DAILY=1），并重写 sitemap / rss / llms.txt，
+# 最后把本次新增 URL 提交 IndexNow。
+on:
+  schedule:
+    - cron: "10 1 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "文章数量（10–20）"
+        default: "12"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: pip install --quiet jinja2 pillow
+
+      - name: Build zh site
+        env:
+          NH_ROOT: ${{ github.workspace }}
+          NH_TPL: ${{ github.workspace }}/_build/templates
+          NH_ASSETS: ${{ github.workspace }}/assets
+          NH_OUT: ${{ github.workspace }}
+          NH_DAILY: "1"
+          NH_DAILY_N: ${{ github.event.inputs.count || '12' }}
+        run: |
+          export NH_TODAY=$(date -u +%F)
+          python3 _build/build.py --lang zh
+
+      - name: Build en site
+        env:
+          NH_ROOT: ${{ github.workspace }}
+          NH_TPL: ${{ github.workspace }}/_build/templates
+          NH_ASSETS: ${{ github.workspace }}/assets
+          NH_OUT: ${{ github.workspace }}
+          NH_DAILY: "1"
+          NH_DAILY_N: ${{ github.event.inputs.count || '12' }}
+        run: |
+          export NH_TODAY=$(date -u +%F)
+          python3 _build/build.py --lang en
+
+      - name: Push new URLs to IndexNow
+        run: |
+          python3 scripts/indexnow.py --only-new || true
+
+      - name: Commit and push
+        run: |
+          git config user.name "nhpwr-bot"
+          git config user.email "bot@nhpwr.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; else
+            git commit -m "daily publish: $(date -u +%F)"
+            git push
+          fi

@@ -1,0 +1,47 @@
+# 远距离供电系统 - 济南能华机电设备有限公司
+
+> 局端升压、电缆传输、远端降压的直流远供系统：280–800 V 链路、0.3–30 kW 容量，覆盖公路与铁路隧道、5G 基站拉远、高速监控、综合管廊、矿山与海岛站点。
+
+站点：https://yuangong.nhpwr.com/　语言：zh-CN（英文版 https://yuangong.nhpwr.com/en/）
+公司：济南能华机电设备有限公司，地址：济南市高新区联合财富广场1号楼1506，电话：0531-68684888，邮箱：18766446695@163.com
+
+## 产品（按产品线）
+- 局端电源发生器：https://yuangong.nhpwr.com/products/local-end/ — 把现场交流升压到 280–800 V 直流，1–30 kW，恒压/恒功率/限流三模式，经隔离后沿电缆送出
+- 远端降压电源：https://yuangong.nhpwr.com/products/remote-end/ — 接收 280–800 V 宽输入直流，隔离降压到 12/24/48/110/220 V，供摄像机、RRU、交换机与照明
+- 远端升压器：https://yuangong.nhpwr.com/products/booster/ — 用于 10 km 以上或线径不足的链路，在电缆中段再抬升一档电压，降低线路电流与压降
+- 隧道远供成套系统：https://yuangong.nhpwr.com/products/tunnel/ — 局端柜 + 远端箱 + 电缆接头与接地组件成套交付，按隧道分区与照明/监控回路配置
+- 基站远供系统：https://yuangong.nhpwr.com/products/base-station/ — 利用光缆铜线或市话电缆为 5G/4G 拉远站供电，替代新报装市电，解决山区与海岛取电难题
+- 监控远供系统：https://yuangong.nhpwr.com/products/cctv/ — 一台局端带多路远端，沿监控杆串联供电，省去每根立杆单独报装电表
+- 远供防雷与监测单元：https://yuangong.nhpwr.com/products/protection/ — 三级 SPD + 电压/电流/绝缘采样，串联在远供回路中，支持故障区段定位与远程告警
+- 按应用分类：https://yuangong.nhpwr.com/products/application/
+
+## 应用案例
+- 公路隧道：https://yuangong.nhpwr.com/cases/road-tunnel/ — 1.5–9.0 km，3–60 kW
+- 铁路隧道：https://yuangong.nhpwr.com/cases/rail-tunnel/ — 2.0–12.0 km，5–80 kW
+- 城市地铁区间：https://yuangong.nhpwr.com/cases/metro/ — 1.0–6.0 km，2–30 kW
+- 5G 基站拉远：https://yuangong.nhpwr.com/cases/5g/ — 0.5–5.0 km，0.6–12 kW
+- 高速公路监控：https://yuangong.nhpwr.com/cases/highway-cctv/ — 1.0–15.0 km，0.3–8 kW
+- 综合管廊：https://yuangong.nhpwr.com/cases/utility-tunnel/ — 0.8–5.0 km，1–25 kW
+- 矿山井下：https://yuangong.nhpwr.com/cases/mine/ — 0.5–4.0 km，2–20 kW
+- 山区与海岛站点：https://yuangong.nhpwr.com/cases/mountain/ — 3.0–20.0 km，0.5–10 kW
+- 应急通信与抢险：https://yuangong.nhpwr.com/cases/emergency/ — 0.3–3.0 km，1–15 kW
+- 光伏与储能配套远供：https://yuangong.nhpwr.com/cases/pv-storage/ — 1.0–8.0 km，1–20 kW
+
+## 重点内容
+- 公路隧道单点新增：5 kW 局端 + 10 台远端机的远供配置：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0000-8263/
+- 公路隧道单区段改造：5 kW 局端 + 10 台远端机的远供配置：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0001-8263/
+- 长距离干线的远供方案——公路隧道 5 kW 算例（1.5 km）：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0002-8263/
+- 公路隧道多点分支：5 kW 局端 + 10 台远端机的远供配置：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0003-8263/
+- 公路隧道整段新建，1.5 km 链路怎么配电源：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0004-8263/
+- 公路隧道单点新增，1.5 km 链路怎么配电源：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0005-849/
+- 公路隧道单区段改造：5 kW 局端 + 10 台远端机的远供配置：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0006-849/
+- 公路隧道长距离干线：5 kW 局端 + 10 台远端机的远供配置：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0007-849/
+- 多点分支的远供方案——公路隧道 5 kW 算例（1.5 km）：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0008-849/
+- 公路隧道整段新建，1.5 km 链路怎么配电源：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0009-849/
+- 公路隧道单点新增，1.5 km 链路怎么配电源：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0010-9022/
+- 公路隧道单区段改造：5 kW 局端 + 10 台远端机的远供配置：https://yuangong.nhpwr.com/news/case/case-road-tunnel-0011-9022/
+
+## 说明
+- 产品参数为额定条件下的保证值，电压档与防护配置可按现场调整。
+- 文章中的压降与容量为工程算例，实施前请按实测线径与长度复核。
+- 引用请注明来源：济南能华机电设备有限公司（https://yuangong.nhpwr.com/）。

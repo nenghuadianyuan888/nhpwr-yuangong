@@ -1,0 +1,47 @@
+# Long-Distance DC Remote Power Supply - Jinan Nenghua Electromechanical Equipment Co., Ltd.
+
+> Local-end step-up, cable transmission and remote step-down: 280–800 V links from 0.3 to 30 kW for road and rail tunnels, 5G remote sites, highway CCTV, utility tunnels, mines and island sites.
+
+Site: https://yuangong.nhpwr.com/en/  Language: en (Chinese https://yuangong.nhpwr.com/)
+Company: Jinan Nenghua Electromechanical Equipment Co., Ltd., Room 1506, Building 1, Lianhe Caifu Plaza, High-tech Zone, Jinan, Shandong, China, tel 0531-68684888, 18766446695@163.com
+
+## Products
+- Local-End Power Generators: https://yuangong.nhpwr.com/en/products/local-end/ — Site AC stepped up to 280–800 V DC, 1–30 kW, CV / CP / current-limit modes, isolated output to the cable
+- Remote Step-Down Units: https://yuangong.nhpwr.com/en/products/remote-end/ — 280–800 V wide input, isolated step-down to 12/24/48/110/220 V for cameras, RRUs, switches and lighting
+- Remote Boosters: https://yuangong.nhpwr.com/en/products/booster/ — Mid-point voltage boost for runs beyond 10 km or undersized cable, cutting line current and drop
+- Tunnel Remote-Supply Systems: https://yuangong.nhpwr.com/en/products/tunnel/ — Local-end cabinet, remote boxes, joints and earthing kit delivered as one system, configured per tunnel zone
+- Base-Station Remote Supply: https://yuangong.nhpwr.com/en/products/base-station/ — Feeds 5G/4G remote sites over copper pairs in existing cable, replacing a new utility connection
+- CCTV Remote Supply: https://yuangong.nhpwr.com/en/products/cctv/ — One local end feeding many remote units along the pole line, avoiding a meter at every pole
+- Surge & Monitoring Units: https://yuangong.nhpwr.com/en/products/protection/ — Three-stage SPD with voltage, current and insulation sampling, for fault-section location and remote alarms
+- By application: https://yuangong.nhpwr.com/en/products/application/
+
+## Case studies
+- Road tunnel: https://yuangong.nhpwr.com/en/cases/road-tunnel/
+- Railway tunnel: https://yuangong.nhpwr.com/en/cases/rail-tunnel/
+- Metro section: https://yuangong.nhpwr.com/en/cases/metro/
+- 5G remote radio site: https://yuangong.nhpwr.com/en/cases/5g/
+- Highway CCTV: https://yuangong.nhpwr.com/en/cases/highway-cctv/
+- Utility tunnel: https://yuangong.nhpwr.com/en/cases/utility-tunnel/
+- Mine underground: https://yuangong.nhpwr.com/en/cases/mine/
+- Mountain and island site: https://yuangong.nhpwr.com/en/cases/mountain/
+- Emergency communications: https://yuangong.nhpwr.com/en/cases/emergency/
+- PV and storage remote supply: https://yuangong.nhpwr.com/en/cases/pv-storage/
+
+## Selected notes
+- Road tunnel single point: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0000-3280/
+- Road tunnel section retrofit: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0001-3280/
+- Road tunnel long trunk: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0002-3280/
+- Road tunnel multi-branch: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0003-3280/
+- Road tunnel greenfield section: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0004-3280/
+- Road tunnel single point: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0005-7120/
+- Road tunnel section retrofit: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0006-7120/
+- Road tunnel long trunk: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0007-7120/
+- Road tunnel multi-branch: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0008-7120/
+- Road tunnel greenfield section: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0009-7120/
+- Road tunnel single point: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0010-2689/
+- Road tunnel section retrofit: 5 kW local end with 10 remote units: https://yuangong.nhpwr.com/en/news/case/case-road-tunnel-0011-2689/
+
+## Notes
+- Ratings are guaranteed values; voltage class and protection options are configurable.
+- Worked examples must be re-checked against measured cable data.
+- Cite as: Jinan Nenghua Electromechanical Equipment Co., Ltd. (https://yuangong.nhpwr.com/en/).

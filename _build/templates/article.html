@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <div class="pattern"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="{{ base }}/">{% if lang=='zh' %}首页{% else %}Home{% endif %}</a><span>/</span><a href="{{ base }}/news/">{% if lang=='zh' %}新闻中心{% else %}News{% endif %}</a><span>/</span><a href="{{ base }}/news/{{ n.cat_slug }}/">{{ n.cat_name }}</a></div>
+    <h1>{{ n.title }}</h1>
+    <p class="b-sub">{{ n.excerpt }}</p>
+    <div class="b-meta">
+      <span>{{ n.date }}</span>
+      <span>{{ n.cat_name }}</span>
+      <span>{% if lang=='zh' %}阅读{% else %}Read{% endif %} <b>{{ n.read }}</b> min</span>
+      <span>{{ ind_name }}</span>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+  <main>
+    <div class="prose">
+      {{ body|safe }}
+      <h2>{% if lang=='zh' %}相关问题{% else %}FAQ{% endif %}</h2>
+      <div class="faq">
+        {% for q,a in faqs %}
+        <details><summary>{{ q }}</summary><div class="ans">{{ a }}</div></details>
+        {% endfor %}
+      </div>
+      <h2>{% if lang=='zh' %}相关型号{% else %}Related models{% endif %}</h2>
+      <ul>{% for p in related_products %}<li><a href="{{ base }}{{ p.url }}">{{ p.model }} · {{ p.p }} kW / {{ p.v }} V / {{ p.i }} A — {{ p.series_name }}</a></li>{% endfor %}</ul>
+      <h2>{% if lang=='zh' %}继续阅读{% else %}Read next{% endif %}</h2>
+      <ul>{% for x in related_news %}<li><a href="{{ base }}{{ x.url }}">{{ x.title }}</a></li>{% endfor %}</ul>
+      <blockquote>{% if lang=='zh' %}本文参数为典型工况的工程化算例，用于选型参考；现场实施请以设计图纸、实测压降与验收数据为准。{% else %}Parameters are typical industry windows for sizing reference; verify on site.{% endif %}</blockquote>
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}按本文工况选型{% else %}Size for this process{% endif %}</span></div>
+      <div class="ac-b">
+        <p>{% if lang=='zh' %}把链路长度、末端负载、电缆线径与环境条件发来，回一份压降核算与型号建议。{% else %}Send link length, end load, cable size and site conditions for a sizing sheet.{% endif %}</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（{% if lang=='zh' %}微信同号{% else %}WeChat{% endif %}）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/">{% if lang=='zh' %}提交工况{% else %}Submit{% endif %}</a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>{% if lang=='zh' %}同栏目文章{% else %}In this section{% endif %}</span></div>
+      <div class="ac-b aside-list">
+        {% for x in same_cat %}<a href="{{ base }}{{ x.url }}"><span>{{ x.title }}</span></a>{% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

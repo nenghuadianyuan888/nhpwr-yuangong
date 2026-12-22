@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">{% if lang=='zh' %}{{ site.cn_name }} · DC REMOTE SUPPLY PLATFORM{% else %}{{ site.en_head|upper }} · DC REMOTE SUPPLY PLATFORM{% endif %}</div>
+      <h1>{{ hero_h1|safe }}</h1>
+      <p class="hero-sub">{{ hero_sub }}</p>
+      <div class="hero-acts">
+        <a class="btn btn-pri" href="{{ base }}/products/">{% if lang=='zh' %}查看全部产品{% else %}Browse products{% endif %}</a>
+        <a class="btn btn-ghost" href="{{ base }}/contact/">{% if lang=='zh' %}提交工况，获取选型{% else %}Send your duty cycle{% endif %}</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>{{ stat.products }}</b><span>{% if lang=='zh' %}在售型号{% else %}models{% endif %}</span></div>
+        <div><b>0.3–30<span> kW</span></b><span>{% if lang=='zh' %}容量覆盖{% else %}capacity range{% endif %}</span></div>
+        <div><b>≤8%</b><span>{% if lang=='zh' %}链路允许压降{% else %}link voltage drop{% endif %}</span></div>
+        <div><b>24h</b><span>{% if lang=='zh' %}技术响应{% else %}response{% endif %}</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame"><img src="{{ base }}/assets/img/hero-hall.webp" alt="{% if lang=='zh' %}{{ co.short }}{{ site.cn_name }}生产车间实拍：脉冲电源整柜产线{% else %}Nenghua pulse power supply cabinet production line{% endif %}" width="1600" height="1200" fetchpriority="high"></div>
+      <div class="glass">
+        <b>{% if lang=='zh' %}典型交付配置{% else %}TYPICAL DELIVERY{% endif %}</b>
+        <ul>
+          <li>{% if lang=='zh' %}局端升压 + 远端降压{% else %}local step-up + remote step-down{% endif %}</li>
+          <li>{% if lang=='zh' %}280–800 V 直流链路{% else %}280–800 V DC link{% endif %}</li>
+          <li>{% if lang=='zh' %}RS485 / Modbus 联产线{% else %}RS485 / Modbus to PLC{% endif %}</li>
+          <li>{% if lang=='zh' %}20 kA 防雷与绝缘监测{% else %}20 kA SPD + insulation monitoring{% endif %}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust"><div class="wrap">
+  <div class="item"><span class="ico">◈</span><div><b>{% if lang=='zh' %}参数可核验{% else %}Verifiable specs{% endif %}</b><span>{% if lang=='zh' %}每型号独立参数表{% else %}per-model datasheet{% endif %}</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>{% if lang=='zh' %}按工况选型{% else %}Sized by process{% endif %}</b><span>{% if lang=='zh' %}压降×线径×余量{% else %}drop × cable × margin{% endif %}</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>{% if lang=='zh' %}出厂满载老化{% else %}Full-load burn-in{% endif %}</b><span>{% if lang=='zh' %}8 小时记录随货{% else %}8 h records{% endif %}</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>{% if lang=='zh' %}备件与响应{% else %}Spares & response{% endif %}</b><span>{% if lang=='zh' %}常用模块常备库存{% else %}modules in stock{% endif %}</span></div></div>
+</div></section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">PRODUCT LINES</div>
+        <h2>{% if lang=='zh' %}按链路环节选产品线{% else %}Product lines by link stage{% endif %}</h2>
+        <p>{% if lang=='zh' %}{{ site.intro }}{% else %}{{ site.intro_en or site.intro }}{% endif %}</p>
+      </div>
+      <a class="more" href="{{ base }}/products/">{% if lang=='zh' %}全部产品与参数{% else %}All products{% endif %} →</a>
+    </div>
+    <div class="grid-3">
+      {% for c in cats %}
+      <a class="cat-card" href="{{ base }}/products/{{ c.slug }}/">
+        <img src="{{ base }}/assets/img/{{ c.img }}.webp" alt="{{ c.name }}" loading="lazy" width="900" height="675">
+        <div class="cc-body">
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.desc }}</p>
+          <div class="cc-meta">{{ c.count }} {% if lang=='zh' %}个型号 · 查看参数{% else %}models · view specs{% endif %}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">SELECTED MODELS</div>
+      <h2>{% if lang=='zh' %}常用型号与参数{% else %}Popular models{% endif %}</h2>
+      <p>{% if lang=='zh' %}按功率与电压档位预配置，参数为额定值，峰值与波形可按工艺调整。{% else %}Pre-configured by power and voltage; peak and waveform adjustable.{% endif %}</p></div>
+      <a class="more" href="{{ base }}/products/">{% if lang=='zh' %}更多型号{% else %}More models{% endif %} →</a>
+    </div>
+    <div class="grid-4">
+      {% for p in featured %}
+      <article class="prod-card">
+        <a class="pc-media" href="{{ base }}{{ p.url }}"><img src="{{ base }}/assets/img/{{ p.img }}.webp" alt="{{ p.model }}" loading="lazy" width="900" height="675"><span class="pc-tag">{{ p.series_name }}</span></a>
+        <div class="pc-body">
+          <a class="pc-title" href="{{ base }}{{ p.url }}">{{ p.title_short }}</a>
+          <div class="pc-specs">
+            <div><span>{% if lang=='zh' %}功率{% else %}Power{% endif %}</span><b>{{ p.p }} kW</b></div>
+            <div><span>{% if lang=='zh' %}电压{% else %}Voltage{% endif %}</span><b>{{ p.v }} V</b></div>
+            <div><span>{% if lang=='zh' %}电流{% else %}Current{% endif %}</span><b>{{ p.i }} A</b></div>
+            <div><span>{% if lang=='zh' %}冷却{% else %}Cooling{% endif %}</span><b>{{ p.cooling }}</b></div>
+          </div>
+          <div class="pc-foot"><span>{{ p.model }}</span><a class="go" href="{{ base }}{{ p.url }}">{% if lang=='zh' %}参数 →{% else %}Specs →{% endif %}</a></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">APPLICATIONS</div>
+      <h2>{% if lang=='zh' %}应用场景与链路配置{% else %}Applications & link design{% endif %}</h2>
+      <p>{% if lang=='zh' %}按场景给出链路长度、末端负载、线径与压降的对应关系。{% else %}Link length, end load, cable size and voltage drop by application.{% endif %}</p></div>
+      <a class="more" href="{{ base }}/cases/">{% if lang=='zh' %}全部案例{% else %}All case studies{% endif %} →</a>
+    </div>
+    <div class="grid-3">
+      {% for a in apps %}
+      <a class="feat" href="{{ base }}/cases/{{ a.slug }}/">
+        <div class="n">{{ a.cd }}</div>
+        <h3>{{ a.name }}</h3>
+        <p>{{ a.short }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">TECH NOTES</div>
+      <h2>{% if lang=='zh' %}新闻中心与选型笔记{% else %}News and technical notes{% endif %}</h2>
+      <p>{% if lang=='zh' %}来自隧道、基站、监控与管廊现场的核算与调试经验，可作为选型与验收依据。{% else %}Sizing and acceptance data from tunnels, sites and CCTV links.{% endif %}</p></div>
+      <a class="more" href="{{ base }}/news/">{% if lang=='zh' %}全部资讯{% else %}All articles{% endif %} →</a>
+    </div>
+    <div class="grid-3">
+      {% for n in latest_news %}
+      <article class="news-card">
+        <span class="nc-cat">{{ n.cat_name }}</span>
+        <a class="nc-title" href="{{ base }}{{ n.url }}">{{ n.title }}</a>
+        <p class="nc-exc">{{ n.excerpt }}</p>
+        <div class="nc-meta"><span>{{ n.date }}</span><span>{{ n.read }} min</span></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="wrap">
+    <div>
+      <h2>{% if lang=='zh' %}把工况发给我们，24 小时内出选型与报价区间{% else %}Send your duty cycle, get sizing within 24 h{% endif %}</h2>
+      <p>{% if lang=='zh' %}需要：链路长度、末端负载功率、电缆线径与材质、既有电压等级、现场环境温度与防护要求。{% else %}Link length, end load, cable size and material, existing voltage class, ambient conditions.{% endif %}</p>
+    </div>
+    <div class="acts">
+      <a class="btn btn-pri" href="{{ base }}/contact/">{{ co.mobile }}</a>
+      <a class="btn btn-ghost" href="mailto:{{ co.email }}">{{ co.email }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
