@@ -199,11 +199,11 @@ def make_title(item, i):
         if LANG == "zh":
             return _pick(CASE_T, k).format(n=sc["name"], v=item["var"], s=item["view"], p=item["p"],
                                            k=item.get("n_remote", ""), L=item.get("L", ""))
-        en_var = VARIANTS_EN[item.get("var_i", 0)]
+        en_var = " (daily update)" if item.get("daily") else VARIANTS_EN[item.get("var_i", 0) % len(VARIANTS_EN)]
         return (f"{sc['en']}{en_var} {SCALES_EN[item.get('sub_i', 0)][0]}: "
                 f"{item['p']} kW local end with {item.get('n_remote', '')} remote units")
     f = item["focus"]
-    var = item["var"] if LANG == "zh" else VARIANTS_EN[item.get("var_i", 0)]
+    var = item["var"] if LANG == "zh" else (" (daily update)" if item.get("daily") else VARIANTS_EN[item.get("var_i", 0) % len(VARIANTS_EN)])
     if LANG == "zh":
         pool = {"guide": GUIDE_T, "qa": QA_T, "maint": MAINT_T, "process": PROC_T, "buying": BUY_T}[item["cat"]]
         return _pick(pool, k).format(n=sc["name"], f=f, v=var)

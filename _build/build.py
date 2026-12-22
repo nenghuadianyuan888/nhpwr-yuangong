@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """远距离供电（直流远供）静态站生成器：python3 build.py [--lang zh|en|both]"""
-import os, sys, re, json, math, hashlib, datetime, shutil
+import os, sys, re, json, math, hashlib, datetime, shutil, tempfile
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -295,11 +295,23 @@ class Builder:
 
     # ---------------- build ----------------
     def build(self):
+        # 若 ASSETS 位于输出目录内部（CI 里 NH_OUT=仓库根、NH_ASSETS=仓库根/assets），
+        # 清空输出目录会连资源一起删掉，先把资源快照到临时目录再复制。
+        _assets = ASSETS
+        _snap = None
+        try:
+            if os.path.abspath(_assets).startswith(os.path.abspath(self.out) + os.sep):
+                _snap = tempfile.mkdtemp(prefix="nh_assets_")
+                shutil.copytree(_assets, os.path.join(_snap, "assets"),
+                                ignore=shutil.ignore_patterns("cut", "*.jpg"))
+                _assets = os.path.join(_snap, "assets")
+        except Exception as e:
+            print("assets snapshot failed:", e)
         if not self.zh:
             if os.path.exists(self.out):
                 shutil.rmtree(self.out)
             os.makedirs(self.out)
-            shutil.copytree(ASSETS, os.path.join(self.out, "assets"),
+            shutil.copytree(_assets, os.path.join(self.out, "assets"),
                             ignore=shutil.ignore_patterns("cut", "*.jpg"))
             return self._build_all()
         keepmap = {}
@@ -316,8 +328,10 @@ class Builder:
         os.makedirs(self.out)
         for name, dst in keepmap.items():
             shutil.move(dst, os.path.join(self.out, name))
-        shutil.copytree(ASSETS, os.path.join(self.out, "assets"),
+        shutil.copytree(_assets, os.path.join(self.out, "assets"),
                         ignore=shutil.ignore_patterns("cut", "*.jpg"))
+        if _snap:
+            shutil.rmtree(_snap, ignore_errors=True)
         return self._build_all()
 
     def _build_all(self):
