@@ -52,13 +52,3 @@ BAIDU_TOKEN=xxxx python3 scripts/baidu_push.py   # 百度主动推送（每日�
 
 - 内容更新：重新生成后 `git add -A && git commit -m "update" && git push`，Actions 自动发布。
 - 站点数据索引（页脚 AI/GEO 区块）随生成自动更新，无需手改。
-
-## 每日定时发布
-
-`.github/workflows/daily-publish.yml` 每天 UTC 01:10 重建站点，中英各新增 12 篇（可在手动触发时把 `count` 改成 10–20），
-并自动重写 sitemap / rss.xml / llms.txt，最后把当天新增 URL 提交 IndexNow。
-
-```bash
-# 本地模拟某一天
-NH_TODAY=2026-12-23 NH_DAILY=1 NH_OUT=/tmp/try   NH_TPL=./_build/templates NH_ASSETS=./assets python3 _build/build.py --lang zh
-```
