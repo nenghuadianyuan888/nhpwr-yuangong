@@ -216,18 +216,33 @@ def make_title(item, i):
 
 
 def calc(sc, i):
-    """按场景与序号生成自洽的核算数据：距离、线径、电流、压降、损耗、局端容量。"""
+    """按场景与序号生成自洽的核算数据：距离、链路电压、线径、电流、压降、损耗、局端容量。
+    选线逻辑：先按场景电压档由低到高试，再按线径由细到粗试，满足压降 ≤7.5% 即定；
+    若最大电压档与最大线径仍不满足，则按可传容量折算末端负载（长链路必须分段或降载）。"""
     dmin, dmax = sc["dist"]
     L = round(dmin + (dmax - dmin) * ((i * 37) % 100) / 100.0, 1)
     lmin, lmax = sc["load"]
     P = round(lmin + (lmax - lmin) * ((i * 53) % 100) / 100.0, 1)
-    U = sc["uline"][i % len(sc["uline"])]
-    S = sc["cable"][(i // 3) % len(sc["cable"])]
     eff_tx = 0.94
-    I = round(P * 1000 / (U * eff_tx), 1)
-    R = round(0.0175 * 2 * L * 1000 / S, 2)
-    dU = round(I * R, 1)
-    dUp = round(dU / U * 100, 1)
+    S, R, dU, U, I, dUp = None, 0.0, 0.0, 0, 0.0, 100.0
+    for _ in range(16):
+        for uv in sorted(sc["uline"]):
+            U = uv
+            I = round(P * 1000 / (U * eff_tx), 1)
+            for cand in (2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120):
+                R = 0.0175 * 2 * L * 1000 / cand
+                dU = I * R
+                S = cand
+                if dU / U <= 0.075:
+                    break
+            if dU / U <= 0.075:
+                break
+        dUp = round(dU / U * 100, 1)
+        if dUp <= 8.0 or P <= lmin:
+            break
+        P = round(max(lmin, P * 0.85), 1)
+    R = round(R, 3)
+    dU = round(dU, 1)
     loss = round(I * I * R / 1000, 2)
     n_remote = max(1, round(P / (0.3 + (i % 5) * 0.1)))
     model_kw = min([1, 2, 3, 5, 8, 10, 15, 20, 25, 30], key=lambda x: abs(x - (P + loss) / eff_tx * 1.2))
