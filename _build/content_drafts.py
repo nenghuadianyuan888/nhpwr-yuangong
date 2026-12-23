@@ -145,18 +145,19 @@ def read_queue(root, lang):
 # ------------------------------------------------------------------ 渲染
 def _params(p, lang):
     s = p["series"]
-    cfg = p.get("cfg", {})
-    key = cfg.get("key", "S") if isinstance(cfg, dict) else "S"
+    cfg = p.get("cfg", {}) or {}
+    zh = lang == "zh"
+    L = (lambda a, b: a if zh else b)
     rows = [
-        ("型号 Model", p["model"]),
-        ("产品线 Line", s["en"] if lang != "zh" else s["cn"]),
-        ("额定功率 Rated power", f"{_fmt(p['p'])} kW"),
-        ("输出电压 Output", f"{p['v']} V DC"),
-        ("额定电流 Rated current", f"{_fmt(p['i'])} A"),
-        ("输入 Input", INPUT_CN.get(s["code"], "AC 220/380 V") if lang == "zh" else INPUT_EN.get(s["code"], "AC 220/380 V")),
-        ("冷却 Cooling", p["cooling"] if lang == "zh" else "forced air" ),
-        ("防护 Ingress", cfg.get("ip", "IP54")),
-        ("配置 Option", (cfg.get("en", "standard") if lang != "zh" else cfg.get("cn", "标准型"))),
+        (L("型号", "Model"), p["model"]),
+        (L("产品线", "Product line"), s["cn"] if zh else s["en"]),
+        (L("额定功率", "Rated power"), f"{_fmt(p['p'])} kW"),
+        (L("输出电压", "Output voltage"), f"{p['v']} V DC"),
+        (L("额定电流", "Rated current"), f"{_fmt(p['i'])} A"),
+        (L("输入", "Input"), INPUT_CN.get(s["code"], "AC 220/380 V") if zh else INPUT_EN.get(s["code"], "AC 220/380 V")),
+        (L("冷却", "Cooling"), p["cooling"] if zh else "forced air"),
+        (L("防护", "Ingress"), cfg.get("ip", "IP54")),
+        (L("配置", "Option"), cfg.get("cn", "标准型") if zh else cfg.get("en", "standard")),
     ]
     return rows
 
