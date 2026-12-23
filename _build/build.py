@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from site_config import SITES, COMPANY, get_site
 import content_products as CP
 import content_news as CN
+import content_drafts as CDF
 import publish as PUB
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -124,6 +125,12 @@ def esc(s):
     return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
 
 
+def _draft_date(idx, published):
+    """按每天 10 篇的节奏回推发布日期，让已发布草稿形成时间序列。"""
+    back = max(0, (published - 1 - idx) // 10)
+    return (TODAY - datetime.timedelta(days=back)).strftime("%Y-%m-%d")
+
+
 def news_date(i):
     return TODAY - datetime.timedelta(days=int(i * 0.42))
 
@@ -146,6 +153,9 @@ class Builder:
         self.plan = CN.build_news_plan()
         if DAILY:
             self.plan = self.plan + self.daily_items()
+        self.draft_items = self.load_drafts()
+        if self.draft_items:
+            self.plan = self.plan + self.draft_items
         if not self.zh:
             for it in self.plan:
                 it["focus"] = CN.SUBS_EN.get(it["focus"]) or CN.TOPICS_EN.get(it["focus"], it["focus"])
@@ -155,6 +165,31 @@ class Builder:
         self.pages = 0
         self.bytes = 0
         self.cards = None
+
+    # ---------------- drafts ----------------
+    def load_drafts(self):
+        """按 _build/drafts/state.json 的已发布条数，把草稿队列前 N 条转成正式页。"""
+        try:
+            n = CDF.read_state(ROOT).get(self.lang, 0)
+        except Exception:
+            n = 0
+        if not n:
+            return []
+        q = CDF.read_queue(ROOT, self.lang)
+        if not q:
+            return []
+        pmap = {p["model"]: p for p in self.products}
+        out = []
+        cap = min(n, len(q))
+        for e in q[:cap]:
+            p = pmap.get(e["m"])
+            if not p:
+                continue
+            r = CDF.render(e, p, self.lang)
+            r["date"] = _draft_date(e["i"], cap)
+            out.append(dict(cat="guide", ind=CN.SCEN[0], focus=r["title"], var="", view="",
+                            mult=1.0, sub_i=0, draft=True, rec=r))
+        return out
 
     # ---------------- helpers ----------------
     def daily_items(self):
@@ -264,6 +299,12 @@ class Builder:
         return p["slug"].replace(".html", "").replace(".", "-")
 
     def news_card(self, it, i):
+        if it.get("draft"):
+            r = it["rec"]
+            return dict(title=r["title"], url=f"/news/guide/{r['slug']}/",
+                        cat_name=("技术文章" if self.zh else "Technical"),
+                        cat_slug="guide", date=r["date"], excerpt=r["excerpt"],
+                        read=max(4, len(r["excerpt"]) // 70))
         exc = CN.excerpt_of(it["ind"], it, i)
         title = CN.make_title(it, i)
         d = news_date(i)
@@ -285,7 +326,8 @@ class Builder:
         self.cards = []
         # 先补算数据，保证标题里的距离/容量存在
         for it in self.plan:
-            CN.excerpt_of(it["ind"], it, len(self.cards))
+            if not it.get("draft"):
+                CN.excerpt_of(it["ind"], it, len(self.cards))
         for i, it in enumerate(self.plan):
             card = self.news_card(it, i)
             self.cards.append(card)
@@ -636,7 +678,40 @@ class Builder:
             self.add_url(f"/news/{c['slug']}/", pri=0.6)
 
         for i, it in enumerate(self.plan):
-            self.render_article(i, it)
+            if it.get("draft"):
+                self.render_draft(i, it)
+            else:
+                self.render_article(i, it)
+
+    def render_draft(self, i, it):
+        """产品文章草稿页：正文、FAQ、相关型号均来自草稿记录。"""
+        card = self.cards[i]
+        r = it["rec"]
+        p = next((x for x in self.products if x["model"] == r["model"]), None)
+        url = card["url"]
+        self.new_urls.append(url)
+        related = []
+        if p:
+            sib = [x for x in self.products if x["series"]["code"] == p["series"]["code"]]
+            sib.sort(key=lambda x: abs(x["p"] - p["p"]))
+            related = [self.product_card(x) for x in sib if x["model"] != p["model"]][:4]
+        same = [self.cards[j] for j in self.by_cat.get("guide", []) if j != i][:4]
+        brand = self.site["head"] if self.zh else self.site["en_head"]
+        title = card["title"] + " - " + brand if len(card["title"]) < 40 else card["title"]
+        ld = [self.ld_article(card, it, url),
+              self.ld_breadcrumb([dict(name=("新闻中心" if self.zh else "News"), url="/news/"),
+                                  dict(name=card["cat_name"], url="/news/guide/"),
+                                  dict(name=card["title"], url=url)], url),
+              self.ld_faq(r["faqs"])]
+        self.render("article.html", url.lstrip("/") + "index.html",
+                    title=title, desc=card["excerpt"][:150],
+                    canonical=site_url(self.site, self.lang) + url,
+                    alt_zh=site_url(self.site, "zh") + url, alt_en="",
+                    og_type="article", og_image="/assets/img/hall-line.webp", jsonld=ld, nav_on="news",
+                    n=card, body=r["body"], faqs=r["faqs"],
+                    ind_name=(p["series"]["cn"] if (p and self.zh) else (p["series"]["en"] if p else "")),
+                    related_products=related, related_news=[], same_cat=same)
+        self.add_url(url, lastmod=card["date"], pri=0.5)
 
     def render_article(self, i, it):
         card = self.cards[i]
@@ -1032,8 +1107,16 @@ class Builder:
             PUB.write_scaffold(self.out, self.site, len(self.products))
             open(os.path.join(self.out, "CNAME"), "w", encoding="utf-8").write(f"{s['sub']}.nhpwr.com\n")
             open(os.path.join(self.out, ".nojekyll"), "w", encoding="utf-8").write("")
+            for _vf in ("BingSiteAuth.xml", "baidu_verify_codeva-2cpeRtm2W2.html"):
+                _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), _vf)
+                if os.path.exists(_p):
+                    open(os.path.join(self.out, _vf), "w", encoding="utf-8").write(open(_p, encoding="utf-8").read())
+            _bing = os.path.join(os.path.dirname(os.path.abspath(__file__)), "BingSiteAuth.xml")
+            if os.path.exists(_bing):
+                open(os.path.join(self.out, "BingSiteAuth.xml"), "w", encoding="utf-8").write(
+                    open(_bing, encoding="utf-8").read())
         with open(os.path.join(self.root_out, f"new-urls-{self.lang}.txt"), "w", encoding="utf-8") as f:
-            f.write("\n".join(site_url(self.site, self.lang) + u for u in self.new_urls))
+            f.write("\n".join(site_url(self.site, self.lang) + u for u in self.new_urls) + "\n")
 
 
 def main():

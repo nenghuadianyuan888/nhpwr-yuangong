@@ -1,16 +1,19 @@
-name: Daily publish (12 articles/day)
+name: Daily publish (10 draft articles/day)
 
-# 每天 UTC 01:10（北京时间 09:10）用仓库内 _build/ 生成器重建站点，
-# 中文站与英文站各新增 12 篇文章（NH_DAILY=1），并重写 sitemap / rss / llms.txt，
-# 最后把本次新增 URL 提交 IndexNow。
+# 每天 UTC 01:10（北京时间 09:10）：
+# 1) scripts/publish_drafts.py 把 _build/drafts 草稿箱里各语言队列的前 10 条转为已发布；
+# 2) 用仓库内 _build/ 生成器重建中英站点（草稿按“已发布条数”确定性渲染）；
+# 3) 重写 sitemap / rss / llms.txt，把本次新增 URL 提交 IndexNow。
+# 草稿箱共 3000 条/语言（1000 型号 × 3 体裁），每天 10 条，约 300 天发完；
+# 未发布条目不会出现在页面、sitemap 与推送清单中。
 on:
   schedule:
     - cron: "10 1 * * *"
   workflow_dispatch:
     inputs:
       count:
-        description: "文章数量（10–20）"
-        default: "12"
+        description: "本次发布条数（按语言计，默认 10）"
+        default: "10"
         required: false
 
 permissions:
@@ -35,14 +38,15 @@ jobs:
       - name: Install deps
         run: pip install --quiet jinja2 pillow
 
+      - name: Publish drafts (bump counters)
+        run: python3 scripts/publish_drafts.py --count ${{ github.event.inputs.count || '10' }} --lang both
+
       - name: Build zh site
         env:
           NH_ROOT: ${{ github.workspace }}
           NH_TPL: ${{ github.workspace }}/_build/templates
           NH_ASSETS: ${{ github.workspace }}/assets
           NH_OUT: ${{ github.workspace }}
-          NH_DAILY: "1"
-          NH_DAILY_N: ${{ github.event.inputs.count || '12' }}
         run: |
           export NH_TODAY=$(date -u +%F)
           python3 _build/build.py --lang zh
@@ -53,8 +57,6 @@ jobs:
           NH_TPL: ${{ github.workspace }}/_build/templates
           NH_ASSETS: ${{ github.workspace }}/assets
           NH_OUT: ${{ github.workspace }}
-          NH_DAILY: "1"
-          NH_DAILY_N: ${{ github.event.inputs.count || '12' }}
         run: |
           export NH_TODAY=$(date -u +%F)
           python3 _build/build.py --lang en
@@ -69,6 +71,6 @@ jobs:
           git config user.email "bot@nhpwr.com"
           git add -A
           if git diff --cached --quiet; then echo "no change"; else
-            git commit -m "daily publish: $(date -u +%F)"
+            git commit -m "daily publish: 10 draft articles $(date -u +%F)"
             git push
           fi
