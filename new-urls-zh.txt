@@ -28,3 +28,13 @@ https://yuangong.nhpwr.com/news/guide/fault-nh-yd-01k24s/
 https://yuangong.nhpwr.com/news/guide/select-nh-ys-05k600s/
 https://yuangong.nhpwr.com/news/guide/calc-nh-ys-05k600s/
 https://yuangong.nhpwr.com/news/guide/fault-nh-ys-05k600s/
+https://yuangong.nhpwr.com/news/guide/select-nh-sd-3k540s/
+https://yuangong.nhpwr.com/news/guide/calc-nh-sd-3k540s/
+https://yuangong.nhpwr.com/news/guide/fault-nh-sd-3k540s/
+https://yuangong.nhpwr.com/news/guide/select-nh-jz-1k400s/
+https://yuangong.nhpwr.com/news/guide/calc-nh-jz-1k400s/
+https://yuangong.nhpwr.com/news/guide/fault-nh-jz-1k400s/
+https://yuangong.nhpwr.com/news/guide/select-nh-jk-03k400s/
+https://yuangong.nhpwr.com/news/guide/calc-nh-jk-03k400s/
+https://yuangong.nhpwr.com/news/guide/fault-nh-jk-03k400s/
+https://yuangong.nhpwr.com/news/guide/select-nh-fl-005k540s/
